@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Local Drive Demo - Supabase</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Supabase JS -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- WAJIB DEFER -->
+  <script defer src="app.js"></script>
+</head>
+
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">MyDrive Demo</div>
+      <div class="actions">
+        <label class="btn file-btn">
+          Upload File
+          <input id="fileInput" type="file" hidden />
+        </label>
+        <button id="newFolderBtn" class="btn">New Folder</button>
+        <button id="reloadBtn" class="btn outline">Reload</button>
+      </div>
+
+      <nav class="folders">
+        <h4>Folders</h4>
+        <ul id="foldersList"></ul>
+      </nav>
+
+      <div class="quota">
+        <small id="quotaText">—</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div id="breadcrumb">/</div>
+        <div class="search">
+          <input id="searchInput" placeholder="Search files..." />
+        </div>
+      </header>
+
+      <section class="content">
+        <div id="filesGrid" class="grid"></div>
+      </section>
+
+      <aside class="rightpanel">
+        <section class="card">
+          <h3>Details</h3>
+          <div id="details">Select a file to see details</div>
+        </section>
+
+        <section class="card">
+          <h3>Log</h3>
+          <div id="log" class="log"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+</body>
+</html>
